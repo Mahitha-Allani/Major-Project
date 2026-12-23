@@ -1,0 +1,54 @@
+{
+  "name": "Alex",
+  "drink_preferences": "Warm ginger tea or plain room-temperature water. I usually skip cold soda.",
+  "food_preferences": "Soft meals like soup, oatmeal, or mashed potatoes. Mild seasoning, no peanuts.",
+  "comfort_medical": "Please speak slowly and face me. My right shoulder sometimes aches in the afternoon. I prefer a light blanket.",
+  "daily_routine": "Morning medicine at 8:30 AM, short walk or stretch at 11:00 AM, rest from 2:00 to 3:00 PM, dinner at 7:00 PM, evening medicine at 9:00 PM.",
+  "emergency_contact": "My sister Priya (primary caregiver) — please call her if I seem unwell or ask for help.",
+  "communication_style": "Short, warm, and clear replies.",
+  "quick_needs": [
+    "Yes, please.",
+    "No, thank you.",
+    "Please wait a moment.",
+    "Could you repeat that slowly?",
+    "I need help, please.",
+    "Thank you so much."
+  ],
+  "custom_phrases": [
+    {
+      "cue": "What would you like to drink?",
+      "reply": "Warm ginger tea, please.",
+      "tone": "Polite"
+    },
+    {
+      "cue": "Do you want coffee or tea?",
+      "reply": "Tea would be great, thanks.",
+      "tone": "Polite"
+    },
+    {
+      "cue": "Are you feeling any pain or discomfort?",
+      "reply": "My right shoulder aches a little.",
+      "tone": "Direct"
+    },
+    {
+      "cue": "When do you take your medicine?",
+      "reply": "At 8:30 AM and 9:00 PM.",
+      "tone": "Direct"
+    },
+    {
+      "cue": "Who should I call?",
+      "reply": "Please call my sister Priya.",
+      "tone": "Direct"
+    },
+    {
+      "cue": "What would you like to eat?",
+      "reply": "Something soft and mild, like soup.",
+      "tone": "Polite"
+    },
+    {
+      "cue": "Are you cold or warm?",
+      "reply": "Could I have a light blanket, please?",
+      "tone": "Polite"
+    }
+  ]
+}
