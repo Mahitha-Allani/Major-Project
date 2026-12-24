@@ -1,5 +1,6 @@
 fastapi
 uvicorn
+numpy
 datasets
 sentence-transformers
 huggingface_hub

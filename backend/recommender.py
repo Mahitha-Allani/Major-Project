@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import ast
 import json
-import os
 import random
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -46,14 +45,17 @@ def as_list(value: Any) -> list[str]:
 
 def load_aac_pairs() -> list[dict[str, str]]:
     """Extract clean (partner utterance, AAC reply, scene) rows from English AACConversations."""
-    from datasets import load_dataset
+    from datasets import DownloadConfig, load_dataset
 
-    # Try local cache first to stay fast & offline-safe, fall back to hub if not yet cached.
+    # Try local Hugging Face cache first without mutating global HF_HUB_OFFLINE env vars
+    # (mutating HF_HUB_OFFLINE after import prevents collaborators from downloading online).
     try:
-        os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        data = load_dataset("willwade/AACConversations", split="train")
+        data = load_dataset(
+            "willwade/AACConversations",
+            split="train",
+            download_config=DownloadConfig(local_files_only=True),
+        )
     except Exception:
-        os.environ.pop("HF_HUB_OFFLINE", None)
         data = load_dataset("willwade/AACConversations", split="train")
 
     seen: set[tuple[str, str]] = set()
@@ -237,6 +239,12 @@ class Recommender:
             print(f"Ready with {len(self.pairs)} AAC conversation pairs.")
         except Exception as error:
             print(f"Using built-in samples fallback ({error})")
+            print(
+                "To enable the full dataset, run: "
+                "pip install -r requirements.txt  &&  hf auth login  "
+                "(after accepting dataset terms if prompted at "
+                "https://huggingface.co/datasets/willwade/AACConversations)"
+            )
             self.mode = "samples"
             if self.model is not None:
                 self.pair_emb = self._encode_texts([p["partner"] for p in self.pairs])
